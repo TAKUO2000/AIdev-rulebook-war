@@ -2,6 +2,12 @@
 
 新しい記録を上に追加する。
 
+## 2026-12-04 T01 追記（2 回目の実行）
+
+- 同じ時刻に夜間の自動開発が 2 回動き、2 回目は T01 を重複して実装しかけた。既に PR #1 が開いていたため、自分の実装は破棄し、PR #1 のブランチで PLAN.md に PR 番号を追記するだけにした。
+- PR #1 のブランチでローカルの lint・型チェック・テストが通ることを再確認した。
+- 人間への確認事項：スケジュールされた実行が同時に 2 つ走っていないか、設定を確認してほしい。
+
 ## 2026-12-04 T01 モノレポの雛形
 
 - pnpm workspaces で `packages/engine`・`apps/server`（Hono）・`apps/mobile`（置き場所のみ）を作成。TypeScript strict、Vitest（ルートから projects で一括実行）、ESLint（typescript-eslint strict）、Prettier、GitHub Actions の CI を追加。
