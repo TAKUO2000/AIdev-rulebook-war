@@ -8,7 +8,7 @@
 
 ## フェーズ 0：土台
 
-- [ ] **T01 モノレポの雛形**
+- [x] **T01 モノレポの雛形**（PR 番号は PR 作成後に追記）
   pnpm workspaces。`packages/engine`（ルールエンジン）、`apps/server`（Cloudflare Workers）、`apps/mobile`（Expo）の 3 つを置く場所を作る（中身は空の雛形でよい）。TypeScript（strict）、Vitest、ESLint、Prettier。GitHub Actions で lint・型チェック・テストを PR ごとに実行する。
 - [ ] **T02 ルール DSL の型とスキーマ**　依存: T01
   `packages/engine` に DSL の型と zod スキーマを定義する。MVP のカテゴリは移動・マス・資源のみ。トリガー（on_roll / on_land / on_turn_start / on_round_start）、条件、効果（move / swap_position / warp / set_tile_color / add_coin / transfer_coin など）、優先度、期間。制約（移動 ±6、コイン ±3、有効ルール 8 つまで）を検証する関数とテスト。

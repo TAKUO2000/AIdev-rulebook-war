@@ -1,0 +1,14 @@
+{
+  "name": "@rulebook-war/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rulebook-war/engine": "workspace:*",
+    "hono": "^4.13.23"
+  }
+}
