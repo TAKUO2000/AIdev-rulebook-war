@@ -5,6 +5,18 @@ coverage/
 .dev.vars
 .env
 .env.*
+!.env.example
+
+# 秘密情報（docs/security-guidelines.md 参照）
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+*credentials*.json
+*service-account*.json
 .expo/
 *.log
 .DS_Store
