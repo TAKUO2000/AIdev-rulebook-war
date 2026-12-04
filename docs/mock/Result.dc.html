@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>リザルト</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+body{margin:0;background:#12132B}
+a{color:#FFD23F}a:hover{color:#FFE27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12132B; color: #F4F1E8; font-family: 'M PLUS Rounded 1c', sans-serif; padding: 28px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <span style="font-size: 12px; font-weight: 800; color: #FFD23F; letter-spacing: 0.1em">ラウンド11でゴール</span>
+    <h1 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 34px; font-weight: 400">みさきの勝ち！</h1>
+    <p style="margin: 0; font-size: 13px; color: #A9AACF; line-height: 1.6">決め手は、けんたさんの赤マス交換で2回も前に飛んだこと。</p>
+  </div>
+
+  <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+    <li style="background: #FFD23F; color: #12132B; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 11px; font-weight: 800">1位</span><span style="font-size: 13px; font-weight: 800">みさき</span></li>
+    <li style="background: #1D1F45; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 11px; color: #A9AACF">2位</span><span style="font-size: 13px; font-weight: 800">ゆい</span></li>
+    <li style="background: #1D1F45; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 11px; color: #A9AACF">3位</span><span style="font-size: 13px; font-weight: 800">たくむ</span></li>
+    <li style="background: #1D1F45; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 11px; color: #A9AACF">4位</span><span style="font-size: 13px; font-weight: 800">けんた</span></li>
+  </ol>
+
+  <section style="background: #1D1F45; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 800">ルールの年表</span>
+    <ol style="margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 2px solid #2E3166; display: flex; flex-direction: column; gap: 12px">
+      <li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A9AACF">R2 ・ けんた ・ <span style="color: #3DD9C1; font-weight: 800">可決</span></span><span style="font-size: 13px; line-height: 1.5">赤マスに止まったら後ろの人と位置交換</span></li>
+      <li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A9AACF">R3 ・ ゆい ・ <span style="color: #3DD9C1; font-weight: 800">可決</span></span><span style="font-size: 13px; line-height: 1.5">最下位はサイコロを2回振る</span></li>
+      <li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A9AACF">R5 ・ ゆい ・ <span style="color: #3DD9C1; font-weight: 800">可決</span></span><span style="font-size: 13px; line-height: 1.5">1位は出た目の半分だけ進む</span></li>
+      <li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A9AACF">R7 ・ たくむ ・ <span style="color: #FF8A7D; font-weight: 800">否決</span></span><span style="font-size: 13px; line-height: 1.5">コイン3枚で好きなマスへワープ</span></li>
+      <li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A9AACF">R9 ・ けんた ・ <span style="color: #FF8A7D; font-weight: 800">拒否権で廃案（みさき）</span></span><span style="font-size: 13px; line-height: 1.5">コインを10枚集めた人も勝ち</span></li>
+    </ol>
+  </section>
+
+  <div style="display: flex; gap: 10px; align-items: flex-start; background: #262A5C; border-radius: 16px; padding: 12px 14px">
+    <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFD23F; color: #12132B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">実況</span>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6">今日のMVPルールは「赤マスで位置交換」。6回発動して、順位を4回入れ替えました。</p>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <button type="button" style="height: 52px; border: 1px solid #2E3166; border-radius: 16px; background: transparent; color: #F4F1E8; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 14px; font-weight: 700">結果をシェア</button>
+    <a href="Main.dc.html" style="height: 52px; border-radius: 16px; background: #FFD23F; color: #12132B; text-decoration: none; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">もう一戦</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

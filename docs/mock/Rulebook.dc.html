@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ルールブック</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+body{margin:0;background:#12132B}
+a{color:#FFD23F}a:hover{color:#FFE27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12132B; color: #F4F1E8; font-family: 'M PLUS Rounded 1c', sans-serif; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+  <header style="display: flex; justify-content: space-between; align-items: center; min-height: 44px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 13px; color: #A9AACF">‹ 盤面</a>
+    <span style="font-size: 13px; color: #A9AACF">ラウンド 5 / 12 時点</span>
+  </header>
+  <h1 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 28px; font-weight: 400">ルールブック</h1>
+
+  <nav aria-label="ルールの種類" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #1D1F45; border-radius: 14px; padding: 4px">
+    <button type="button" style="min-height: 40px; border: none; border-radius: 10px; background: #FFD23F; color: #12132B; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 13px; font-weight: 800">有効 5 / 8</button>
+    <button type="button" style="min-height: 40px; border: none; border-radius: 10px; background: transparent; color: #A9AACF; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 13px; font-weight: 700">判例 1</button>
+    <button type="button" style="min-height: 40px; border: none; border-radius: 10px; background: transparent; color: #A9AACF; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 13px; font-weight: 700">廃止 0</button>
+  </nav>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="background: #1D1F45; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 800; color: #FFD23F">R5</span><span style="font-size: 11px; color: #A9AACF">ゆい ・ ラウンド3で可決</span></div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5">最下位のプレイヤーは、サイコロを2回振って合計だけ進む。</p>
+      <div style="display: flex; gap: 6px"><span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #4F8CFF; color: #12132B">移動</span><span style="font-size: 11px; color: #A9AACF">発動 2回</span></div>
+    </div>
+    <div style="background: #1D1F45; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 800; color: #FFD23F">R4</span><span style="font-size: 11px; color: #A9AACF">けんた ・ ラウンド2で可決</span></div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5">赤いマスに止まったら、すぐ後ろの人と位置を交換する。</p>
+      <div style="display: flex; gap: 6px"><span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #4F8CFF; color: #12132B">移動</span><span style="font-size: 11px; color: #A9AACF">発動 1回 ・ 判例あり</span></div>
+    </div>
+    <div style="background: #1D1F45; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 800; color: #A9AACF">R1〜R3</span><span style="font-size: 11px; color: #A9AACF">初期ルール</span></div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.6">サイコロの目だけ進む ／ 最初にゴールした人が勝ち ／ 12ラウンド終了時は最も進んだ人が勝ち</p>
+    </div>
+  </div>
+
+  <section style="border: 1px dashed #4A4E8C; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A9AACF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span style="font-size: 12px; font-weight: 800; color: #A9AACF">憲法（変更できません）</span>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #A9AACF; line-height: 1.6">最大12ラウンドで終了 ／ 名指しで勝敗を決めるルールは不可 ／ 全員が提案・投票できる ／ 拒否権は無効にできない</p>
+  </section>
+
+  <section style="background: #262A5C; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 800; color: #FFD23F">最新の判例（R4）</span>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6">すぐ後ろに誰もいないときは、R4は発動しない。（ラウンド4、ゆいさんが最後尾で赤マスに止まったときの裁定）</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>投票</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+body{margin:0;background:#12132B}
+a{color:#FFD23F}a:hover{color:#FFE27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12132B; color: #F4F1E8; font-family: 'M PLUS Rounded 1c', sans-serif; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+  <header style="display: flex; justify-content: space-between; align-items: center; min-height: 44px">
+    <span style="font-size: 13px; font-weight: 800">投票 ・ ラウンド 5</span>
+    <span style="font-size: 13px; color: #A9AACF">2 / 3人が投票済み</span>
+    <span style="font-size: 13px; font-weight: 800; color: #FF6B5B">残り18秒</span>
+  </header>
+
+  <section style="background: #1D1F45; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="width: 10px; height: 10px; border-radius: 50%; background: #C4B5FD"></span>
+      <span style="font-size: 12px; color: #A9AACF">ゆいさんの提案</span>
+      <span style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #4F8CFF; color: #12132B">移動</span>
+    </div>
+    <p style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 20px; line-height: 1.5">サイコロを振ったとき、1位のプレイヤーは出た目の半分だけ進む。</p>
+    <span style="font-size: 12px; color: #A9AACF">同率1位は全員に適用 ・ 1の目は0マス</span>
+  </section>
+
+  <section style="background: #1D1F45; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 13px; font-weight: 800">このルールで勝率はこう変わる</span>
+      <span style="font-size: 11px; color: #A9AACF">1,000回シミュレーション</span>
+    </div>
+    <sc-for list="{{odds}}" as="o" hint-placeholder-count="4">
+      <div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) 84px; align-items: center; gap: 8px">
+        <span style="font-size: 12px; font-weight: 700">{{o.name}}</span>
+        <div style="height: 10px; border-radius: 999px; background: #2E3166; position: relative">
+          <div style="{{o.beforeStyle}}"></div>
+          <div style="{{o.afterStyle}}"></div>
+        </div>
+        <span style="font-size: 12px; text-align: right"><span style="color: #A9AACF">{{o.before}}%</span> → <span style="{{o.afterTextStyle}}">{{o.after}}%</span></span>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; color: #FF8A7D; line-height: 1.5">たくむさんの勝率が大きく下がります。</span>
+  </section>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; background: #1D1F45; border: 1px solid #2E3166; border-radius: 14px; padding: 10px 14px; min-height: 44px; box-sizing: border-box">
+    <label for="buy" style="font-size: 13px">コイン2枚で1票追加 <span style="color: #A9AACF">（所持 2）</span></label>
+    <input id="buy" type="checkbox" style="width: 22px; height: 22px; accent-color: #FFD23F">
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button type="button" style="height: 64px; border: none; border-radius: 18px; background: #3DD9C1; color: #12132B; font-family: 'Dela Gothic One', sans-serif; font-size: 22px">賛成</button>
+      <button type="button" style="height: 64px; border: none; border-radius: 18px; background: #FF6B5B; color: #12132B; font-family: 'Dela Gothic One', sans-serif; font-size: 22px">反対</button>
+    </div>
+    <span style="font-size: 12px; color: #A9AACF; text-align: center">可決後に拒否権で廃案にできます（残り1回）</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      { name: 'たくむ', before: 41, after: 27, color: '#FFFFFF' },
+      { name: 'みさき', before: 24, after: 31, color: '#FF9F43', me: true },
+      { name: 'けんた', before: 22, after: 26, color: '#7CF29A' },
+      { name: 'ゆい', before: 13, after: 16, color: '#C4B5FD' }
+    ];
+    const odds = rows.map((o) => ({
+      ...o,
+      name: o.me ? o.name + '（自分）' : o.name,
+      beforeStyle: 'position:absolute;left:0;top:0;height:10px;border-radius:999px;background:#4A4E8C;width:' + (o.before * 2) + '%',
+      afterStyle: 'position:absolute;left:0;top:3px;height:4px;border-radius:999px;background:' + o.color + ';width:' + (o.after * 2) + '%',
+      afterTextStyle: 'font-weight:800;color:' + (o.after < o.before ? '#FF8A7D' : '#7CF29A')
+    }));
+    return { odds };
+  }
+}
+</script>
+</body>
+</html>

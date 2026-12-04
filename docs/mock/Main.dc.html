@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ゲーム盤面</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+body{margin:0;background:#12132B}
+a{color:#FFD23F}a:hover{color:#FFE27A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12132B; color: #F4F1E8; font-family: 'M PLUS Rounded 1c', sans-serif; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+  <header style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-family: 'Dela Gothic One', sans-serif; font-size: 18px; letter-spacing: 0.02em">ルールブック戦争</span>
+      <span style="font-size: 12px; color: #A9AACF">ルーム「金曜の夜」</span>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+      <span style="font-size: 13px; font-weight: 800">ラウンド <span style="font-size: 20px; color: #FFD23F">5</span> / 12</span>
+      <span style="font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #2A2D63; color: #F4F1E8">移動フェーズ</span>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{players}}" as="p" hint-placeholder-count="4">
+      <div style="{{p.cardStyle}}">
+        <div style="display: flex; align-items: center; gap: 5px">
+          <span style="{{p.dotStyle}}"></span>
+          <span style="font-size: 12px; font-weight: 800">{{p.name}}</span>
+        </div>
+        <span style="font-size: 11px; color: #A9AACF">{{p.pos}}マス目</span>
+        <span style="font-size: 11px; color: #FFD23F; font-weight: 700">コイン {{p.coins}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <section aria-label="盤面" style="background: #1D1F45; border-radius: 20px; padding: 10px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{tiles}}" as="t" hint-placeholder-count="30">
+      <div style="{{t.style}}">
+        <span style="font-size: 10px; font-weight: 800; color: #12132B; opacity: 0.75">{{t.label}}</span>
+        <div style="display: flex; gap: 3px; flex-wrap: wrap; justify-content: center">
+          <sc-for list="{{t.tokens}}" as="k" hint-placeholder-count="0">
+            <span style="{{k.style}}"></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <a href="Rulebook.dc.html" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; background: #1D1F45; border: 1px solid #2E3166; border-radius: 14px; padding: 12px 14px; color: #F4F1E8; min-height: 44px; box-sizing: border-box">
+    <span style="display: flex; align-items: center; gap: 8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      <span style="font-size: 14px; font-weight: 700">有効ルール 5 / 8</span>
+    </span>
+    <span style="font-size: 12px; color: #A9AACF">ルールブックを開く ›</span>
+  </a>
+
+  <div style="display: flex; gap: 10px; align-items: flex-start; background: #262A5C; border-radius: 16px; padding: 12px 14px">
+    <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFD23F; color: #12132B; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">実況</span>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6">けんたさんの「赤マスで位置交換」が初めて発動！ みさきさんと入れ替わって、一気に12マス目へ。</p>
+  </div>
+
+  <div style="flex-grow: 1"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; align-items: stretch">
+    <span style="font-size: 12px; color: #A9AACF; text-align: center">たくむさんの手番です</span>
+    <button type="button" style="height: 56px; border: none; border-radius: 16px; background: #FFD23F; color: #12132B; font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12132B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#12132B"/><circle cx="15.5" cy="15.5" r="1.2" fill="#12132B"/><circle cx="12" cy="12" r="1.2" fill="#12132B"/></svg>
+      サイコロを振る
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = { r: '#FF6B5B', b: '#4F8CFF', y: '#FFD23F', g: '#3DD9C1' };
+    const seq = 'rbygrbgyrbyrgbyygrbrgbyrgybrg';
+    const ps = [
+      { name: 'たくむ', color: '#FFFFFF', pos: 17, coins: 4, turn: true },
+      { name: 'みさき', color: '#FF9F43', pos: 12, coins: 2 },
+      { name: 'けんた', color: '#7CF29A', pos: 9, coins: 5 },
+      { name: 'ゆい', color: '#C4B5FD', pos: 6, coins: 1 }
+    ];
+    const players = ps.map((p) => ({
+      ...p,
+      cardStyle: 'display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:12px;background:#1D1F45;border:' + (p.turn ? '2px solid #FFD23F' : '1px solid #2E3166'),
+      dotStyle: 'width:10px;height:10px;border-radius:50%;background:' + p.color + ';box-shadow:0 0 0 2px #12132B'
+    }));
+    const tiles = [];
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 6; c++) {
+        const n = r % 2 === 0 ? r * 6 + c + 1 : r * 6 + (5 - c) + 1;
+        const goal = n === 30;
+        const bg = goal ? '#F4F1E8' : colors[seq.charAt(n - 1)];
+        tiles.push({
+          label: goal ? 'GOAL' : String(n),
+          style: 'aspect-ratio:1/1;border-radius:10px;background:' + bg + ';display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;box-sizing:border-box',
+          tokens: ps.filter((p) => p.pos === n).map((p) => ({ style: 'width:14px;height:14px;border-radius:50%;background:' + p.color + ';border:2px solid #12132B' }))
+        });
+      }
+    }
+    return { players, tiles };
+  }
+}
+</script>
+</body>
+</html>
