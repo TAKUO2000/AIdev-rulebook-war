@@ -1,0 +1,6 @@
+# Cloudflare Workers の設定（雛形）。
+# デプロイは人間が行う。夜間の自動開発では wrangler deploy を実行しない。
+# ANTHROPIC_API_KEY は `wrangler secret put` で設定し、このファイルには書かない。
+name = "rulebook-war-server"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
