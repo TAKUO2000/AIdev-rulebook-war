@@ -15,3 +15,5 @@ export function rollDie(rng: Rng): number {
   }
   return Math.floor(r * 6) + 1;
 }
+
+export * from "./dsl";
