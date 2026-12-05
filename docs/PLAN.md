@@ -37,7 +37,7 @@
 
 ## フェーズ 3：アプリ（ローカル対戦）
 
-- [x] **T11 Expo アプリの雛形とテーマ**　依存: T01（PR 番号は作成後に追記。`apps/mobile/src/theme/`）
+- [x] **T11 Expo アプリの雛形とテーマ**　依存: T01（#8。`apps/mobile/src/theme/`）
   expo-router、TypeScript。`docs/mock/` の配色・フォント（Dela Gothic One、M PLUS Rounded 1c）をテーマとして定義する。
 - [ ] **T12 ゲーム盤面画面**　依存: T11, T04
   `docs/mock/Main.dc.html` に合わせる。エンジンを端末内で動かし、サイコロ → 移動をアニメーション付きで表示。
