@@ -20,3 +20,6 @@ coverage/
 .expo/
 *.log
 .DS_Store
+
+# Expo が生成するファイル
+expo-env.d.ts
