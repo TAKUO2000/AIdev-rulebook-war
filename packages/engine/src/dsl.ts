@@ -13,7 +13,7 @@ import { z } from "zod";
 export const MAX_MOVE_AMOUNT = 6;
 /** 1 回の効果で増減・譲渡できるコイン枚数の上限（絶対値）。 */
 export const MAX_COIN_AMOUNT = 3;
-/** 同時に有効にできるルールの数（初期ルール R1〜R3 は含めない想定。T03 で確定させる）。 */
+/** 同時に有効にできるプレイヤーのルールの数（初期ルール R1〜R3 は含めない。state.ts の BASE_RULES を参照）。 */
 export const MAX_ACTIVE_RULES = 8;
 /** 提案文の最大文字数。 */
 export const MAX_RULE_TEXT_LENGTH = 140;
@@ -262,6 +262,8 @@ export const ruleIdSchema = z
 export const playerIdSchema = z
   .string()
   .regex(/^player_[1-6]$/, "プレイヤー ID は player_1〜player_6 です");
+export type RuleId = z.infer<typeof ruleIdSchema>;
+export type PlayerId = z.infer<typeof playerIdSchema>;
 
 export const ruleSchema = z.strictObject({
   id: ruleIdSchema,
