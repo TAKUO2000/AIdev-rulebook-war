@@ -26,7 +26,7 @@
 
 ## フェーズ 2：Claude 連携（サーバー）
 
-- [ ] **T07 Workers の雛形と解釈 API**　依存: T02
+- [x] **T07 Workers の雛形と解釈 API**　依存: T02（#13。`apps/server/src/interpret/`。プロンプトは最小限で、詳細は T08）
   `apps/server` に Hono の Worker。`POST /api/rules/interpret`（入力：提案文・現在の有効ルール・プレイヤー一覧／出力：DSL・言い換え文・問題リスト・提案者に選ばせる質問）。Anthropic API は fetch で呼び、tool use で構造化出力を受け取る。API キーは環境変数 `ANTHROPIC_API_KEY`（Secret）。**キーが無いときはモック応答を返す**ようにして、テストはモックで通す。
 - [ ] **T08 変換プロンプト**　依存: T07
   システムプロンプトに DSL 仕様・効果一覧・制約・憲法を書き、プロンプトキャッシュを使う。曖昧な点は提案者への質問として返す。プロンプトは `apps/server/src/prompts/` にファイルで置く。
