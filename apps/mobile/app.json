@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "ルールブック戦争",
+    "slug": "rulebook-war",
+    "scheme": "rulebookwar",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#12132B",
+    "platforms": ["ios", "android"],
+    "plugins": ["expo-router", "expo-font"],
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {}
+  }
+}
